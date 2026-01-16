@@ -1,0 +1,20 @@
+export default () => ({
+  nodeEnv: process.env.NODE_ENV,
+  port: parseInt(process.env.PORT ?? '3000', 10),
+  mongoUri: process.env.MONGO_URI,
+  jwt: {
+    secret: process.env.JWT_SECRET,
+    expiresIn: process.env.JWT_EXPIRES_IN,
+  },
+  aws: {
+    region: process.env.AWS_REGION,
+    bucket: process.env.AWS_S3_BUCKET,
+    endpoint: process.env.AWS_S3_ENDPOINT,
+  },
+  webhook: {
+    secret: process.env.WEBHOOK_SECRET,
+  },
+  email: {
+    from: process.env.EMAIL_FROM,
+  },
+});
