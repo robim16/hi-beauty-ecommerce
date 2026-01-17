@@ -19,5 +19,6 @@ import { EmailService } from '../notifications/email.service';
   ],
   controllers: [WebhookController],
   providers: [PaymentService, S3Service, EmailService],
+  exports: [PaymentService],
 })
 export class PaymentsModule { }
