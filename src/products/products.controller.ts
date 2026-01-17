@@ -11,7 +11,7 @@ import { ProductsService } from './products.service';
 import { Roles } from '../common/decorators/roles.decorator';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody, ApiTags } from '@nestjs/swagger';
 import { Public } from 'src/common/decorators/public.decorator';
 
 @ApiTags('Products')
@@ -34,6 +34,7 @@ export class ProductsController {
 
   @Patch(':id')
   @Roles('ADMIN')
+  @ApiBody({ type: UpdateProductDto })
   update(@Param('id') id: string, @Body() dto: UpdateProductDto) {
     return this.service.update(id, dto);
   }
