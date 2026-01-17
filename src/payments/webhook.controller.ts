@@ -9,7 +9,10 @@ import { createHmac } from 'crypto';
 import { ConfigService } from '@nestjs/config';
 import { PaymentService } from './payment.service';
 import { Public } from '../common/decorators/public.decorator';
+import { ApiTags } from '@nestjs/swagger';
 
+
+@ApiTags('Payments')
 @Controller('payments')
 export class WebhookController {
   constructor(
